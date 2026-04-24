@@ -1,0 +1,19 @@
+# Angular
+/dist
+/tmp
+/out-tsc
+/.angular
+
+# Dependencies
+/node_modules
+
+# IDE
+.idea
+.vscode
+*.iml
+
+# Misc
+.DS_Store
+Thumbs.db
+*.log
+.env

@@ -1,0 +1,44 @@
+<section class="hero fade-up" *ngIf="profile$ | async as p">
+  <div class="avatar" [style.--hue]="p.avatarHue">{{ p.name.charAt(0) }}</div>
+  <div class="info">
+    <p class="eyebrow">Student profile</p>
+    <h1>{{ p.name }}</h1>
+    <p class="meta">{{ p.major }} · Year {{ p.year }} · {{ p.email | lowercase }}</p>
+  </div>
+  <div class="badges" *ngIf="stats$ | async as s">
+    <div class="b"><span class="v">{{ s.enrolledCount }}</span><span class="l">Enrolled</span></div>
+    <div class="b"><span class="v">{{ s.completed }}</span><span class="l">Completed</span></div>
+    <div class="b"><span class="v">{{ s.hoursLearned }}h</span><span class="l">Studied</span></div>
+  </div>
+</section>
+
+<section class="block">
+  <header class="block-head">
+    <h2>My enrolled courses</h2>
+    <span class="muted">Persisted in localStorage</span>
+  </header>
+
+  <ng-container *ngIf="enrolled$ | async as items">
+    <div class="empty" *ngIf="!items.length">
+      <p>You haven't enrolled in any courses yet.</p>
+      <a routerLink="/courses" class="link">Browse the catalog →</a>
+    </div>
+
+    <ul class="list" *ngIf="items.length">
+      <li *ngFor="let it of items" class="item">
+        <div class="thumb" [style.--hue]="it.course.thumbnailHue"></div>
+        <div class="content">
+          <div class="row">
+            <h3>{{ it.course.title }}</h3>
+            <button class="drop" (click)="unenroll(it.course.id)">Drop</button>
+          </div>
+          <p class="sub">{{ it.course.instructor | uppercase }} · enrolled {{ it.enrollment.enrolledAt | date:'mediumDate' }}</p>
+          <div class="track">
+            <div class="fill" [style.width.%]="it.enrollment.progress"></div>
+          </div>
+          <p class="pct">{{ it.enrollment.progress | number:'1.0-0' }}% complete</p>
+        </div>
+      </li>
+    </ul>
+  </ng-container>
+</section>

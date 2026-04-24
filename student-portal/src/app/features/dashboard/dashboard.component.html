@@ -1,0 +1,81 @@
+<section class="header fade-up" *ngIf="profile$ | async as profile">
+  <div>
+    <p class="eyebrow">Welcome back</p>
+    <h1>Hi, <span class="gradient-text">{{ profile.name.split(' ')[0] }}</span> 👋</h1>
+    <p class="lead">Here's what your learning path looks like today.</p>
+  </div>
+  <div class="quick">
+    <a routerLink="/courses" class="btn-primary">Browse all courses →</a>
+  </div>
+</section>
+
+<section class="stats" *ngIf="stats$ | async as s">
+  <div class="stat fade-up">
+    <div class="stat-label">Enrolled</div>
+    <div class="stat-value">{{ s.enrolledCount }}</div>
+    <div class="stat-foot">active courses</div>
+  </div>
+  <div class="stat fade-up">
+    <div class="stat-label">Avg Progress</div>
+    <div class="stat-value">{{ s.avgProgress }}<span>%</span></div>
+    <div class="stat-foot">across your enrollments</div>
+  </div>
+  <div class="stat fade-up">
+    <div class="stat-label">Hours Learned</div>
+    <div class="stat-value">{{ s.hoursLearned }}<span>h</span></div>
+    <div class="stat-foot">estimated time invested</div>
+  </div>
+  <div class="stat fade-up">
+    <div class="stat-label">Completed</div>
+    <div class="stat-value">{{ s.completed }}</div>
+    <div class="stat-foot">finished courses</div>
+  </div>
+</section>
+
+<section class="block">
+  <header class="block-head">
+    <h2>Your Progress</h2>
+    <span class="muted">Live-updating analytics</span>
+  </header>
+
+  <ng-container *ngIf="enrolled$ | async as items">
+    <div class="empty" *ngIf="!items.length">
+      <p>You haven't enrolled in any courses yet.</p>
+      <a routerLink="/courses" class="btn-primary small">Explore catalog</a>
+    </div>
+
+    <div class="bars" *ngIf="items.length">
+      <div class="bar-row" *ngFor="let it of items">
+        <div class="bar-meta">
+          <span class="bar-title">{{ it.course.title }}</span>
+          <span class="bar-pct">{{ it.enrollment.progress | number:'1.0-0' }}%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" [style.width.%]="it.enrollment.progress"></div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</section>
+
+<section class="block">
+  <header class="block-head">
+    <h2>Recommended for you</h2>
+    <span class="muted">Based on your enrollments</span>
+  </header>
+
+  <div class="rec-grid" *ngIf="recommendations$ | async as recs">
+    <article class="rec-card fade-up" *ngFor="let c of recs" [style.--hue]="c.thumbnailHue">
+      <div class="rec-cover"></div>
+      <div class="rec-body">
+        <span class="rec-cat">{{ c.category }} · {{ c.level }}</span>
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.description }}</p>
+        <div class="rec-foot">
+          <span>★ {{ c.rating }} · {{ c.duration }}h</span>
+          <button class="btn-primary small" (click)="enroll(c.id)">Enroll</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
